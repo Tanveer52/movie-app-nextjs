@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>CineMatch - Movie Discovery</title>
+    <link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect" />
+    <link as="style"
+        href="https://fonts.googleapis.com/css2?display=swap&amp;family=Plus+Jakarta+Sans:wght@400;500;700;800"
+        onload="this.rel='stylesheet'" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#ea2a33",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#211111",
+                    },
+                    fontFamily: {
+                        display: ["Plus Jakarta Sans"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px",
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings:
+                'FILL' 0,
+                'wght' 400,
+                'GRAD' 0,
+                'opsz' 24
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-stone-900 dark:text-stone-200">
+    <div class="flex min-h-screen w-full flex-col">
+        <header
+            class="sticky top-0 z-10 border-b border-stone-200/10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm">
+            <div class="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center gap-4">
+                    <a class="flex items-center gap-2 text-primary" href="#">
+                        <svg class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z">
+                            </path>
+                            <path d="m10 16.5 6-4.5-6-4.5z"></path>
+                        </svg>
+                        <h1 class="text-xl font-bold text-stone-900 dark:text-white">CineMatch</h1>
+                    </a>
+                </div>
+                <div class="hidden flex-1 items-center justify-center px-8 md:flex">
+                    <div class="w-full max-w-md">
+                        <label class="relative">
+                            <span
+                                class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-stone-500 dark:text-stone-400">search</span>
+                            <input
+                                class="w-full rounded-full border-stone-300 bg-background-light/50 py-2 pl-10 pr-4 text-stone-900 placeholder:text-stone-500 focus:border-primary focus:ring-primary dark:border-stone-700 dark:bg-background-dark/50 dark:text-white dark:placeholder:text-stone-400"
+                                placeholder="Search movies..." />
+                        </label>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button
+                        class="hidden rounded-full p-2 text-stone-500 hover:bg-stone-200 hover:text-stone-800 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-white sm:inline-flex">
+                        <span class="material-symbols-outlined">filter_list</span>
+                    </button>
+                    <div class="h-10 w-10 rounded-full bg-cover bg-center"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBtcOV-lE-djGYftmp_649Ggw6jp-JasMK_GqpyentA0tHJRq54Q6TOsOtHoMU1IXcwrs5qdEO4O-ImVXmx5Hc0KyXMorq1wVbCoBBzmKZFrGMvUJE7W2E96iVzxYZpgVDv7YxQ2Uuf_bijuOcZP8EVan2SOhI-Kdkzr2VhNaSozVrM270EDGkbG2WmpzczSbUzi-Le6IrdPj64rGauawBRU8YqoI9xekSsyA-STnNLjwC_GCxVnxA7r9b2rl1kKH-0YHifM8Elt9c");'>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <main class="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
+            <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div class="flex items-center gap-2">
+                    <button
+                        class="flex items-center gap-2 rounded-full bg-primary/10 px-4 py-2 text-sm font-semibold text-primary dark:bg-primary/20">
+                        Genre
+                        <span class="material-symbols-outlined text-base">expand_more</span>
+                    </button>
+                    <button
+                        class="flex items-center gap-2 rounded-full bg-primary/10 px-4 py-2 text-sm font-semibold text-primary dark:bg-primary/20">
+                        Year
+                        <span class="material-symbols-outlined text-base">expand_more</span>
+                    </button>
+                    <button
+                        class="flex items-center gap-2 rounded-full bg-primary/10 px-4 py-2 text-sm font-semibold text-primary dark:bg-primary/20">
+                        Rating
+                        <span class="material-symbols-outlined text-base">expand_more</span>
+                    </button>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+                <div class="group">
+                    <div class="overflow-hidden rounded-lg">
+                        <div class="aspect-[2/3] w-full transform bg-cover bg-center bg-stone-200 transition-transform duration-300 group-hover:scale-105 dark:bg-stone-800"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDsTQZgdKPIyCfUenc9OJpFgsoWr7__4tVZo2TMa0BKNQuiPGZE8r7EWzap6TPyg-lbn1ZAhO8dzulXrrvxSYGpo6C4A0P1kLE8poJrg-UhSCyYZ1RDw8ufAhQx4G3ooAOnkfiBfRFd-462v7LaDavbAZT2KNQKG6bT4frjE2_UPLZjA2SSIuLFAz6mvIJ6t9ymVOdp6MlUkDIfz0AEUiwqWaMF3aWfQ35Rm0XwD26z43HP7tKKxIEynbtZ3STylTffWTx-bRfi8s0");'>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <h3 class="font-bold text-stone-900 dark:text-white">The Crimson Tide</h3>
+                        <p class="text-sm text-stone-600 dark:text-stone-400">2022 <span class="text-primary">•</span>
+                            4.5</p>
+                    </div>
+                </div>
+                <div class="group">
+                    <div class="overflow-hidden rounded-lg">
+                        <div class="aspect-[2/3] w-full transform bg-cover bg-center bg-stone-200 transition-transform duration-300 group-hover:scale-105 dark:bg-stone-800"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD-4WathhJdYqp2fFDn8d2FaK944wn2LppUHzohraiZ_3OUsqvZl37b4NzD5oqEBXlakbAwoCeSwxXIjTQ5n_17UAmqfoIbTrIXFXy6LiNh3l9siloUP5KYwpZHlZBI8AwPEyDx996cs94AuNfwe2FJLnAnffg61LGN6y_Hcl1wAvMEMFe3aBRg6QNfHIQ52-l2YAJECcMY3uO4M3yqfb1shScqV4iEl1QBXPK-x7yIG_seGtrvm8V7gh2CMq_V8l7OZAqD97bFpd8");'>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <h3 class="font-bold text-stone-900 dark:text-white">Echoes of the Past</h3>
+                        <p class="text-sm text-stone-600 dark:text-stone-400">2023 <span class="text-primary">•</span>
+                            4.2</p>
+                    </div>
+                </div>
+                <div class="group">
+                    <div class="overflow-hidden rounded-lg">
+                        <div class="aspect-[2/3] w-full transform bg-cover bg-center bg-stone-200 transition-transform duration-300 group-hover:scale-105 dark:bg-stone-800"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCpFBUJaHbIRvqpuV4jXQ5lLeCnjVCK1p61EfM5z-xUhMfD1D-8amomvrlmtNA3KLMKD4PYmyfcfI-Y2mlPdo9WqCiWDC_rQCxnJQc6gTA8q39LEgNC-5fI7UeJEZJZRWjWIluRTAj2vDC0R1Y8fZI_GLar5lB_pFwc4GaL1RQYeMZRMlRjUL6tndoC7GARphwXmOc2fJjU8L2fW2W4GjnACgebalZ5rW9dEiUICkPvogbVYoaIDzcCFCpDEon2UTg2ZI2BSSHgTAs");'>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <h3 class="font-bold text-stone-900 dark:text-white">City of Dreams</h3>
+                        <p class="text-sm text-stone-600 dark:text-stone-400">2021 <span class="text-primary">•</span>
+                            4.8</p>
+                    </div>
+                </div>
+                <div class="group">
+                    <div class="overflow-hidden rounded-lg">
+                        <div class="aspect-[2/3] w-full transform bg-cover bg-center bg-stone-200 transition-transform duration-300 group-hover:scale-105 dark:bg-stone-800"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAsWTNxlA_93iVaOjqRIAQ6kSIkq03JilfFnOPDmo5V02ima4Q6NtqJEe_w2VPrIC-0OBtpfjFBxTpQDCZ-lHv8ZeXegJb2dwjMr97lQcdqksPveT6s8HO0k_qaQBkMadSUJjWkgkA7z7UmLk3lsUbOazf83TeaYhIcqucKnxSFpAIZodQg75Wzmcm-R-kBOoLuau9jiyJBKnbK3PlmhgCmZYYQwFtC9gy8-wkk5mADbASyW6IfRAiQRaXpSJo9a7fco62vhwVv3ug");'>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <h3 class="font-bold text-stone-900 dark:text-white">Whispers of the Wind</h3>
+                        <p class="text-sm text-stone-600 dark:text-stone-400">2022 <span class="text-primary">•</span>
+                            4.1</p>
+                    </div>
+                </div>
+                <div class="group">
+                    <div class="overflow-hidden rounded-lg">
+                        <div class="aspect-[2/3] w-full transform bg-cover bg-center bg-stone-200 transition-transform duration-300 group-hover:scale-105 dark:bg-stone-800"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDLqZIr6THfIgdcNt4D4NPC3voyjRUkt651G30-R2P7xH936ZWk2kJwqAgEreBHYkQMWjJ7tcNOd8_rlumR7rclTNn9bhomUs6T1nnJj1g7Hrif99Y1RZn2O-ebm96e-0KfVtoUl0Vvv-R0uzUM4kodeVu3TL0UwNPAIv8lghTEf7Udp9o10phKg7KCwHh-COGXjhfbw0e_OgKtPSumhy2jLkWcEDfYQt3hTLh5m-BMZpbzFNXb4-rHLjexPZd7hOJdCm8r_ycBt3c");'>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <h3 class="font-bold text-stone-900 dark:text-white">The Silent Symphony</h3>
+                        <p class="text-sm text-stone-600 dark:text-stone-400">2023 <span class="text-primary">•</span>
+                            4.6</p>
+                    </div>
+                </div>
+                <div class="group">
+                    <div class="overflow-hidden rounded-lg">
+                        <div class="aspect-[2/3] w-full transform bg-cover bg-center bg-stone-200 transition-transform duration-300 group-hover:scale-105 dark:bg-stone-800"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBU1eJIhUlqoQtwCnWAX2UYBtiik_XByahlfhq1V3aYkVwIHFoBiPRyRKkJGPwqytN-leNquHwLhKZ1gumqW7IYfGMxJ83nN_gmv0flDcyYzsQmj0QEimzkpf7RqrK5Evl6DAcIYXkgI3qd9Heodmba8_BVARgUiFMRdFwUtCSaFm4PUXokROpWO77iCykmlCVt-mA6oem08ELxlbn32svl2CLxv2GBnl7MimuVOdgzShQbgYHlhuCG3lsytTIBqGDbsCfwVHEz8Fg");'>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <h3 class="font-bold text-stone-900 dark:text-white">Beneath the Surface</h3>
+                        <p class="text-sm text-stone-600 dark:text-stone-400">2021 <span class="text-primary">•</span>
+                            4.3</p>
+                    </div>
+                </div>
+                <div class="group">
+                    <div class="overflow-hidden rounded-lg">
+                        <div class="aspect-[2/3] w-full transform bg-cover bg-center bg-stone-200 transition-transform duration-300 group-hover:scale-105 dark:bg-stone-800"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCljJ4QixhqHs_18KLwNpErfaY5lvX9yKpcC_nfe44Sqtw_mUdHZGgbCHZNkEvA8h_rJXjNYwLOwKTGygF0UEJmmqEMCRoUgXrpzA6pxbhl-EdtF--OboRPqp8aSMaFl6SIMGiu7TXM9sGcSV3zEkoks3BVMtBdg2NMzjUf5TOG410YS7SnUmtahM5ipDL6VwuDuz8fLbQESRL3SjCL6ja-0Ke6H_b5MYk7lgmg0YVkIsKGgRz8qIZbs2bDM3UNhyYEzgHDA7cfJ-E");'>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <h3 class="font-bold text-stone-900 dark:text-white">Lost in Translation</h3>
+                        <p class="text-sm text-stone-600 dark:text-stone-400">2022 <span class="text-primary">•</span>
+                            4.7</p>
+                    </div>
+                </div>
+                <div class="group">
+                    <div class="overflow-hidden rounded-lg">
+                        <div class="aspect-[2/3] w-full transform bg-cover bg-center bg-stone-200 transition-transform duration-300 group-hover:scale-105 dark:bg-stone-800"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDLEujb1Qh77gUismaP9ClsieAABtUnmq4bBnyXtX4ul7BR3pHGTdvbLlbIBp4nVTiyIKlMwYzn1YcStRKBFIVfy9uRgr-MihQFEUTohs4SorQTWO18YcoQRJCes9Whwosn7eLzx3rpl7ILY6Pp-EWbqtUjBO04ah0YVXiWycZC7zWy3O6_XVVrBbOKX2rq2duLcSrz1py5HBEhjvLgQKCPGvrhN5DF1lN2no_H6jIoepLNwV2JQHGGfAQjV61Xsdz-9uxfU5ywvrk");'>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <h3 class="font-bold text-stone-900 dark:text-white">The Last Frontier</h3>
+                        <p class="text-sm text-stone-600 dark:text-stone-400">2023 <span class="text-primary">•</span>
+                            4.0</p>
+                    </div>
+                </div>
+                <div class="group">
+                    <div class="overflow-hidden rounded-lg">
+                        <div class="aspect-[2/3] w-full transform bg-cover bg-center bg-stone-200 transition-transform duration-300 group-hover:scale-105 dark:bg-stone-800"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBMPqz8vLscsOMPTsEziRyfaWlHWDuL7VJ8tu56AH92apFWGCOhFE5i_UIy3U8CBQq2yJD3NgeONWXmBL32jbjGQiomdaiglbz9FD5xyl08YqY8AVHyqGWOMlg-pKXmJGZVDbznEx0EvJ5IyHIEFT3zfo1wi6_mmLgp1zhebpY9vO7XvGOKQIpRGRBkQSH-s-AqAKJU4Bti_1PWFmkveMUh6hl39sJcR7tk2uq0_Ib3w0Wk4RPtxVbOUyflyzJ9oZ1JBEKAb9twK24");'>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <h3 class="font-bold text-stone-900 dark:text-white">A Tale of Two Cities</h3>
+                        <p class="text-sm text-stone-600 dark:text-stone-400">2021 <span class="text-primary">•</span>
+                            4.4</p>
+                    </div>
+                </div>
+                <div class="group">
+                    <div class="overflow-hidden rounded-lg">
+                        <div class="aspect-[2/3] w-full transform bg-cover bg-center bg-stone-200 transition-transform duration-300 group-hover:scale-105 dark:bg-stone-800"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAOFJQo_5jonSOPBVsnhefgCqGiYp6uaYCbqYYj4Z8Sg2gmaZPaRztCseMg2VCDaUXg0o54seUKwKKV-vUXmoWyaKx0ZJ_7dddn_rqE2QVvq-lm0IWoaSUJV5tO5L3VL6lbyhCgr7YzzC_KdPz1DvzYN3mTSLB5KKmVcd32w3LRe0VFRriCa0mw8r_tgRBc7nfYi7oSf50MNdVjWJQInn9byDwHGB9UnX64r93Ied9XWJi0pYVRkZKzY_e77F7c72YDBT9qIuLiR_w");'>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <h3 class="font-bold text-stone-900 dark:text-white">The Hidden Path</h3>
+                        <p class="text-sm text-stone-600 dark:text-stone-400">2022 <span class="text-primary">•</span>
+                            4.9</p>
+                    </div>
+                </div>
+                <div class="group">
+                    <div class="overflow-hidden rounded-lg">
+                        <div class="aspect-[2/3] w-full transform bg-cover bg-center bg-stone-200 transition-transform duration-300 group-hover:scale-105 dark:bg-stone-800"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC0B4KNKWsohUj3XlO7w9gA1batos5IEFyharBz79_AcfDEDw5Iap5qSivDIpe9iWmb-ribjausGvJ3bGQdq4Zwr2DJwBujCWGwGrjGARPlUD5RR2wVDNrkwvGKO6nG5xuX1Sj-RRCSqCSKgs4zCQBbHZt3MHTF6-XQTsq4SkoRes8al_9ty5vvg6KiefjmJHsoCBW4cHuSZr7dAUjs-jVRhoNvB4vjXr4lBhlMCboS0fMPj3qkeZTAMoFiolm5ALR_yd1aCIeops0");'>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <h3 class="font-bold text-stone-900 dark:text-white">The Forgotten Melody</h3>
+                        <p class="text-sm text-stone-600 dark:text-stone-400">2023 <span class="text-primary">•</span>
+                            4.2</p>
+                    </div>
+                </div>
+                <div class="group">
+                    <div class="overflow-hidden rounded-lg">
+                        <div class="aspect-[2/3] w-full transform bg-cover bg-center bg-stone-200 transition-transform duration-300 group-hover:scale-105 dark:bg-stone-800"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA5yYXcvd9vr3T5nek4U0SP-v_gYAzxIeZS9mM32Q41Cq10Hoeu-q-Ajn6M12fXovNWTKjwLPLjv9Xfxz3y1TSqh3ZKrVJhjQtuhD4igkCUgJKRh--wPsxSj1bXYbBrmnb5mt7aVujwtidOXXGrDVLYMgZQZhBxB6lQygNN_KaAMs9C4J6FBXelS6icsuvQfpo_o9gY1k7KJi-pxrqNJX4Bam4C4F1d7eEQmchh7mEJOM95RfDumyS3ewq2nXERc8I7rSbObZBCqOs");'>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <h3 class="font-bold text-stone-900 dark:text-white">Beyond the Horizon</h3>
+                        <p class="text-sm text-stone-600 dark:text-stone-400">2021 <span class="text-primary">•</span>
+                            4.5</p>
+                    </div>
+                </div>
+            </div>
+            <nav class="mt-12 flex items-center justify-center gap-2">
+                <a class="flex h-10 w-10 items-center justify-center rounded-full text-stone-500 hover:bg-stone-200/50 dark:text-stone-400 dark:hover:bg-stone-800/50"
+                    href="#">
+                    <span class="material-symbols-outlined">chevron_left</span>
+                </a>
+                <a class="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-sm font-bold text-white"
+                    href="#">1</a>
+                <a class="flex h-10 w-10 items-center justify-center rounded-full text-sm font-medium text-stone-600 hover:bg-stone-200/50 dark:text-stone-300 dark:hover:bg-stone-800/50"
+                    href="#">2</a>
+                <a class="flex h-10 w-10 items-center justify-center rounded-full text-sm font-medium text-stone-600 hover:bg-stone-200/50 dark:text-stone-300 dark:hover:bg-stone-800/50"
+                    href="#">3</a>
+                <span class="text-stone-500 dark:text-stone-400">...</span>
+                <a class="flex h-10 w-10 items-center justify-center rounded-full text-sm font-medium text-stone-600 hover:bg-stone-200/50 dark:text-stone-300 dark:hover:bg-stone-800/50"
+                    href="#">10</a>
+                <a class="flex h-10 w-10 items-center justify-center rounded-full text-stone-500 hover:bg-stone-200/50 dark:text-stone-400 dark:hover:bg-stone-800/50"
+                    href="#">
+                    <span class="material-symbols-outlined">chevron_right</span>
+                </a>
+            </nav>
+        </main>
+    </div>
+
+</body>
+
+</html>
